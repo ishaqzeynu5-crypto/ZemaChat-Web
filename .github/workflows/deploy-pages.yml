@@ -28,7 +28,9 @@ jobs:
           cache: 'npm'
 
       - name: Install dependencies
-        run: npm ci --legacy-peer-deps || npm install --legacy-peer-deps
+        run: |
+          npm ci || npm install
+          [ -d node_modules/highlight.js ] || npm install --no-save highlight.js
 
       - name: Create .env
         run: |
@@ -40,7 +42,7 @@ jobs:
           ENVEOF
 
       - name: Build production web app
-        run: npx cross-env APP_ENV=production vite build --base=/ZemaChat-Web/
+        run: npx cross-env APP_ENV=production vite build --base=/ZemaChat-Web/ --sourcemap false
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
