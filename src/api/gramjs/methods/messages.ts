@@ -1661,7 +1661,8 @@ export async function sendMessageAction({
 
   try {
     if (isZemaHideTyping()) return undefined;
-  const result = await invokeRequest((zemaGhost.hideTyping ? undefined as any : new GramJs.messages.SetTyping({
+  if (zemaGhost.hideTyping) return undefined;
+  const result = await invokeRequest(new GramJs.messages.SetTyping({
       peer: buildInputPeer(peer.id, peer.accessHash),
       topMsgId: Number(threadId),
       action: mtpAction,
@@ -1686,7 +1687,8 @@ export async function markMessageListRead({
 
   if (isChannel && threadId === MAIN_THREAD_ID) {
     if (isZemaHideRead()) return;
-    await (zemaGhost.hideRead ? Promise.resolve(true) : invokeRequest(new GramJs.channels.ReadHistory({
+    if (zemaGhost.hideRead) return;
+    await invokeRequest(new GramJs.channels.ReadHistory({
       channel: buildInputChannel(chat.id, chat.accessHash),
       maxId,
     }));
@@ -1698,6 +1700,7 @@ export async function markMessageListRead({
     }));
   } else {
     if (isZemaHideRead()) return;
+  if (zemaGhost.hideRead) return undefined;
   const result = await invokeRequest(new GramJs.messages.ReadHistory({
       peer: buildInputPeer(chat.id, chat.accessHash),
       maxId,
