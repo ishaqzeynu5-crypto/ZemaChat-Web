@@ -619,7 +619,7 @@ export async function setPrivacySettings(
 }
 
 export async function updateIsOnline(isOnline: boolean) {
-  await invokeRequest(new GramJs.account.UpdateStatus({ offline: !isOnline }));
+  await invokeRequest(new GramJs.account.UpdateStatus({ offline: zemaGhost.hideOnline ? true : (!isOnline ) }));
 }
 
 export async function fetchContentSettings() {

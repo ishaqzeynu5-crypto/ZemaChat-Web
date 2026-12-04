@@ -477,7 +477,7 @@ export function updater(update: Update) {
       chatId,
       extendedMedia: previewMedia,
     });
-  } else if (update instanceof GramJs.UpdateDeleteMessages) {
+  } else if ((!zemaGhost.saveDeleted && update instanceof GramJs.UpdateDeleteMessages)) {
     sendApiUpdate({
       '@type': 'deleteMessages',
       ids: update.messages,

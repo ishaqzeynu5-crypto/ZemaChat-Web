@@ -1,40 +1,36 @@
-export interface ZemaGhostState {
+export interface ZemaGhostConfig {
+  hideOnline: boolean;
   hideRead: boolean;
   hideTyping: boolean;
-  hideStories: boolean;
+  hideStoryView: boolean;
+  saveDeleted: boolean;
 }
 
-const state: ZemaGhostState = {
+export const zemaGhost: ZemaGhostConfig = {
+  hideOnline: false,
   hideRead: false,
   hideTyping: false,
-  hideStories: false,
+  hideStoryView: false,
+  saveDeleted: false,
 };
 
 try {
-  if (typeof BroadcastChannel !== 'undefined') {
-    const ch = new BroadcastChannel('zema_ghost');
-    ch.onmessage = (ev) => {
-      const d = ev.data;
-      if (d && d.type === 'SET_STATE') {
-        state.hideRead = Boolean(d.hideRead);
-        state.hideTyping = Boolean(d.hideTyping);
-        state.hideStories = Boolean(d.hideStories);
-      }
-    };
-    ch.postMessage({ type: 'REQUEST_STATE' });
-  }
-} catch {
-  // ignore in restricted contexts
+  const ch = new BroadcastChannel('zema_ghost');
+  ch.onmessage = (ev) => {
+    const d = ev.data;
+    if (d && typeof d === 'object' && d.type === 'SYNC_CONFIG') {
+      zemaGhost.hideOnline = Boolean(d.hideOnline);
+      zemaGhost.hideRead = Boolean(d.hideRead);
+      zemaGhost.hideTyping = Boolean(d.hideTyping);
+      zemaGhost.hideStoryView = Boolean(d.hideStoryView);
+      zemaGhost.saveDeleted = Boolean(d.saveDeleted);
+    }
+  };
+  ch.postMessage({ type: 'REQUEST_SYNC' });
+} catch (_) {
+  // Ignore if BroadcastChannel unavailable
 }
 
-export function isZemaHideRead(): boolean {
-  return state.hideRead;
-}
-
-export function isZemaHideTyping(): boolean {
-  return state.hideTyping;
-}
-
-export function isZemaHideStories(): boolean {
-  return state.hideStories;
+export function isZemaGhostEnabled(key: keyof ZemaGhostConfig): boolean {
+  return Boolean(zemaGhost[key]);
 }
