@@ -39,6 +39,11 @@
   ready(function () {
     document.title = 'Zema Chat';
     document.documentElement.classList.add('theme-dark');
+    new MutationObserver(function () {
+      if (!document.documentElement.classList.contains('theme-dark')) {
+        document.documentElement.classList.add('theme-dark');
+      }
+    }).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
 
     // Replace Telegram logo on login screen with Zema Chat Black & Gold logo
     setInterval(function () {

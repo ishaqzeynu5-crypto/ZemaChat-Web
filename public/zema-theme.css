@@ -1,74 +1,128 @@
-/* Zema Chat Web - Full Black & Gold Theme */
+/* Zema Chat Web - Clean Black & Gold UI matching Android Zema Chat */
 :root, html, body, html.theme-dark, .theme-dark {
   --color-primary: #d4af37 !important;
   --color-primary-shade: #b89020 !important;
-  --color-primary-shade-rgb: 184, 144, 32 !important;
   --color-primary-opacity: rgba(212, 175, 55, 0.18) !important;
-  --color-primary-opacity-hover: rgba(212, 175, 55, 0.28) !important;
   --color-background: #0e0e11 !important;
-  --color-background-secondary: #15151a !important;
-  --color-background-secondary-accent: #1c1a14 !important;
+  --color-background-secondary: #151519 !important;
   --color-background-compact-menu: rgba(18, 18, 22, 0.96) !important;
-  --color-background-compact-menu-hover: rgba(212, 175, 55, 0.16) !important;
-  --color-background-own: #2a2210 !important;
-  --color-background-own-selected: #3b2f14 !important;
-  --color-background-selected: rgba(212, 175, 55, 0.14) !important;
-  --color-chat-hover: rgba(212, 175, 55, 0.08) !important;
+  --color-background-own: #241e10 !important;
+  --color-background-own-selected: #332a14 !important;
   --color-chat-active: rgba(212, 175, 55, 0.22) !important;
-  --color-chat-active-greyed: rgba(212, 175, 55, 0.14) !important;
   --color-text: #f5f5f7 !important;
-  --color-text-secondary: #a8a498 !important;
-  --color-text-meta: #c4b583 !important;
+  --color-text-secondary: #a5a298 !important;
+  --color-text-meta: #c7b680 !important;
   --color-text-green: #d4af37 !important;
-  --color-icon-secondary: #b8a772 !important;
+  --color-icon-secondary: #c2b27c !important;
   --color-borders: rgba(212, 175, 55, 0.18) !important;
-  --color-borders-input: rgba(212, 175, 55, 0.32) !important;
   --color-dividers: rgba(212, 175, 55, 0.14) !important;
   --color-links: #e5c158 !important;
   --color-green: #d4af37 !important;
-  --color-reply-own-hover: rgba(212, 175, 55, 0.22) !important;
   --color-composer-button: #d4af37 !important;
   --color-message-meta-own: #d4af37 !important;
-  --color-message-reaction: rgba(212, 175, 55, 0.15) !important;
-  --color-message-reaction-chosen: #d4af37 !important;
-  --pattern-color: rgba(212, 175, 55, 0.06) !important;
+  --theme-background-color: #0e0e12 !important;
 }
 
-body, #root, #Main, .LeftColumn, .MiddleColumn, .RightColumn,
-.MiddleHeader, .middle-column-footer, #message-compose, .message-input-wrapper {
+body, #root, #Main, .LeftColumn, .MiddleColumn, .RightColumn {
   background-color: #0e0e11 !important;
   color: #f5f5f7 !important;
 }
 
-/* Replace green chat wallpaper with sleek obsidian-gold dark background */
+/* Turn green chat wallpaper into sleek dark charcoal doodle wallpaper like Android Zema Chat */
+#MiddleColumn,
+#MiddleColumn .messages-layout,
+.MiddleColumn {
+  background: #0d0d10 !important;
+}
+#MiddleColumn::before,
 .MiddleColumn::before,
-.MiddleColumn .bg-image,
-.messages-layout,
-.MessageList {
-  background: linear-gradient(160deg, #0b0b0e 0%, #15120a 50%, #0b0b0e 100%) !important;
-  background-image: none !important;
+#MiddleColumn .bg-image,
+.messages-layout::before {
+  background-color: #0d0d10 !important;
+  filter: invert(1) brightness(0.16) saturate(0.25) !important;
+  opacity: 0.95 !important;
 }
 
-.MiddleHeader, .middle-column-footer .composer-wrapper, #message-compose {
-  background: rgba(18, 18, 22, 0.96) !important;
-  border-color: rgba(212, 175, 55, 0.28) !important;
+/* Sleek dark rounded top header with Gold title */
+.MiddleHeader,
+.MiddleHeader > div,
+.MiddleHeader .chat-info-wrapper,
+.HeaderActions {
+  background-color: transparent !important;
+}
+.MiddleHeader {
+  background: rgba(18, 18, 22, 0.92) !important;
+  backdrop-filter: blur(14px) !important;
+  -webkit-backdrop-filter: blur(14px) !important;
+  border-bottom: 1px solid rgba(212, 175, 55, 0.22) !important;
+}
+.MiddleHeader .fullName,
+.MiddleHeader h3 {
+  color: #e5c158 !important;
+}
+.MiddleHeader .status,
+.MiddleHeader .user-status {
+  color: #a8a498 !important;
+}
+.MiddleHeader .Button,
+.MiddleHeader i {
+  color: #e5c158 !important;
 }
 
-/* Make Telegram blue primary buttons, mic/send button, and badges Gold */
+/* Sleek rounded dark bottom Message input bar (NO ugly square box or white mic background!) */
+.middle-column-footer,
+.Composer,
+.composer-wrapper {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+#message-compose,
+.message-input-wrapper {
+  background: rgba(22, 22, 26, 0.95) !important;
+  border: 1px solid rgba(212, 175, 55, 0.3) !important;
+  border-radius: 26px !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4) !important;
+}
+.middle-column-footer .svg-appendix,
+#message-compose .svg-appendix {
+  display: none !important;
+}
+.middle-column-footer .Button.record,
+.middle-column-footer .Button.send,
 .Button.default.primary,
 .Button.round.primary,
-.Chat .Badge,
-.unread-count,
 .Badge.unread,
-button.main-button,
-.middle-column-footer .Button.record,
-.middle-column-footer .Button.send {
+.unread-count {
   background: linear-gradient(135deg, #ecc964, #d4af37) !important;
   color: #111114 !important;
-  border-color: #f3d778 !important;
+  border: none !important;
+  box-shadow: 0 4px 14px rgba(212, 175, 55, 0.35) !important;
 }
 
-/* Compact Floating Zema Hub Button (sits cleanly ABOVE message input, never blocks typing) */
+/* Dark Gold-tinted outgoing message bubbles & dark incoming bubbles */
+.Message.own .message-content,
+.Message.own .content-inner {
+  background: #231e11 !important;
+  color: #f5f5f7 !important;
+  border: 1px solid rgba(212, 175, 55, 0.28) !important;
+}
+.Message:not(.own) .message-content {
+  background: #1a1a1f !important;
+  color: #f5f5f7 !important;
+  border: 1px solid rgba(255, 255, 255, 0.06) !important;
+}
+.Message .message-time,
+.Message .MessageMeta {
+  color: #d4af37 !important;
+}
+.sticky-date span,
+.DateGroup .sticky-date span {
+  background: rgba(18, 18, 22, 0.85) !important;
+  color: #d4af37 !important;
+  border: 1px solid rgba(212, 175, 55, 0.25) !important;
+}
+
+/* Compact Floating Zema Hub Button */
 #zema-fab {
   position: fixed;
   right: 14px;
@@ -118,12 +172,7 @@ button.main-button,
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
-.zema-modal-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 14px;
-}
+.zema-modal-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
 .zema-modal-title { font-size: 16px; font-weight: 700; color: #d4af37; }
 .zema-close {
   background: rgba(255, 255, 255, 0.1);
@@ -151,19 +200,8 @@ button.main-button,
   font-size: 13.5px;
   cursor: pointer;
 }
-.zema-card-btn-gold {
-  background: linear-gradient(135deg, #e5c158, #d4af37);
-  color: #111114;
-  border-color: #f3d778;
-}
-.zema-pill {
-  border: 1px solid rgba(212, 175, 55, 0.7);
-  border-radius: 999px;
-  padding: 9px 14px;
-  font-size: 13px;
-  font-weight: 700;
-  cursor: pointer;
-}
+.zema-card-btn-gold { background: linear-gradient(135deg, #e5c158, #d4af37); color: #111114; border-color: #f3d778; }
+.zema-pill { border: 1px solid rgba(212, 175, 55, 0.7); border-radius: 999px; padding: 9px 14px; font-size: 13px; font-weight: 700; cursor: pointer; }
 .zema-pill-dark { background: #18181c; color: #d4af37; }
 .zema-pill-gold { background: linear-gradient(135deg, #e5c158, #d4af37); color: #111; border-color: #f3d778; }
 .zema-input {

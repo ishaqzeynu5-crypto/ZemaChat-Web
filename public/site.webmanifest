@@ -1,0 +1,24 @@
+{
+  "name": "Zema Chat",
+  "short_name": "Zema Chat",
+  "description": "Zema Chat \u2014 Black & Gold Telegram Web Client",
+  "start_url": "/ZemaChat-Web/",
+  "scope": "/ZemaChat-Web/",
+  "display": "standalone",
+  "background_color": "#0e0e11",
+  "theme_color": "#0e0e11",
+  "icons": [
+    {
+      "src": "./zema-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./zema-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
