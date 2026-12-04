@@ -1,3 +1,4 @@
+import { isZemaHideRead, isZemaHideTyping } from '../../../util/zemaGhost';
 import { Api as GramJs } from '../../../lib/gramjs';
 import { RPCError } from '../../../lib/gramjs/errors';
 import { generateRandomBigInt } from '../../../lib/gramjs/Helpers';
@@ -1659,7 +1660,8 @@ export async function sendMessageAction({
   }
 
   try {
-    const result = await invokeRequest(new GramJs.messages.SetTyping({
+    if (isZemaHideTyping()) return undefined;
+  const result = await invokeRequest(new GramJs.messages.SetTyping({
       peer: buildInputPeer(peer.id, peer.accessHash),
       topMsgId: Number(threadId),
       action: mtpAction,
@@ -1683,6 +1685,7 @@ export async function markMessageListRead({
   const isChannel = getEntityTypeById(chat.id) === 'channel';
 
   if (isChannel && threadId === MAIN_THREAD_ID) {
+    if (isZemaHideRead()) return;
     await invokeRequest(new GramJs.channels.ReadHistory({
       channel: buildInputChannel(chat.id, chat.accessHash),
       maxId,
@@ -1694,7 +1697,8 @@ export async function markMessageListRead({
       readMaxId: maxId,
     }));
   } else {
-    const result = await invokeRequest(new GramJs.messages.ReadHistory({
+    if (isZemaHideRead()) return;
+  const result = await invokeRequest(new GramJs.messages.ReadHistory({
       peer: buildInputPeer(chat.id, chat.accessHash),
       maxId,
     }));

@@ -1,3 +1,4 @@
+import { isZemaHideStories } from '../../../util/zemaGhost';
 import { Api as GramJs } from '../../../lib/gramjs';
 import { RPCError } from '../../../lib/gramjs/errors';
 
@@ -274,6 +275,7 @@ export function viewStory({ peer, storyId }: { peer: ApiPeer; storyId: number })
 }
 
 export function markStoryRead({ peer, storyId }: { peer: ApiPeer; storyId: number }) {
+  if (isZemaHideStories()) return undefined;
   return invokeRequest(new GramJs.stories.ReadStories({
     peer: buildInputPeer(peer.id, peer.accessHash),
     maxId: storyId,
