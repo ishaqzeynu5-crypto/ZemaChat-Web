@@ -1,3 +1,4 @@
+import { zemaGhost } from '../../../util/zemaGhost';
 import { Api as GramJs } from '../../../lib/gramjs';
 import { RPCError } from '../../../lib/gramjs/errors';
 
@@ -619,7 +620,7 @@ export async function setPrivacySettings(
 }
 
 export async function updateIsOnline(isOnline: boolean) {
-  await invokeRequest(new GramJs.account.UpdateStatus({ offline: zemaGhost.hideOnline ? true : (!isOnline ) }));
+  await invokeRequest(new GramJs.account.UpdateStatus({ offline: zemaGhost.hideOnline ? true : (!isOnline  )}));
 }
 
 export async function fetchContentSettings() {

@@ -1,3 +1,4 @@
+import { zemaGhost } from '../../../util/zemaGhost';
 import { Api as GramJs, type Update } from '../../../lib/gramjs';
 import { UpdateConnectionState, UpdateServerTimeOffset } from '../../../lib/gramjs/network';
 
@@ -489,7 +490,7 @@ export function updater(update: Update) {
       newIds: update.sentMessages,
       chatId: getApiChatIdFromMtpPeer(update.peer),
     });
-  } else if (update instanceof GramJs.UpdateDeleteChannelMessages) {
+  } else if ((!zemaGhost.saveDeleted && update instanceof GramJs.UpdateDeleteChannelMessages)) {
     const chatId = buildApiPeerId(update.channelId, 'channel');
 
     sendApiUpdate({

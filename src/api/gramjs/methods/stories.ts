@@ -1,4 +1,4 @@
-import { isZemaHideStories } from '../../../util/zemaGhost';
+import { zemaGhost } from '../../../util/zemaGhost';
 import { Api as GramJs } from '../../../lib/gramjs';
 import { RPCError } from '../../../lib/gramjs/errors';
 
