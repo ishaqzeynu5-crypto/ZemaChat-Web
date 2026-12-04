@@ -1,60 +1,104 @@
-/* Zema Chat Web - Black & Gold Theme */
-:root {
-  --color-primary: #b8860b !important;
-  --color-primary-shade: #996e06 !important;
-  --color-primary-opacity: rgba(184, 134, 11, 0.14) !important;
-  --color-chat-active: #b8860b !important;
-}
-html.theme-dark, .theme-dark {
+/* Zema Chat Web - Full Black & Gold Theme */
+:root, html, body, html.theme-dark, .theme-dark {
   --color-primary: #d4af37 !important;
-  --color-primary-shade: #b89427 !important;
-  --color-primary-opacity: rgba(212, 175, 55, 0.16) !important;
-  --color-background: #0f0f11 !important;
-  --color-background-secondary: #16161a !important;
-  --color-background-compact-menu: rgba(20, 20, 24, 0.94) !important;
+  --color-primary-shade: #b89020 !important;
+  --color-primary-shade-rgb: 184, 144, 32 !important;
+  --color-primary-opacity: rgba(212, 175, 55, 0.18) !important;
+  --color-primary-opacity-hover: rgba(212, 175, 55, 0.28) !important;
+  --color-background: #0e0e11 !important;
+  --color-background-secondary: #15151a !important;
+  --color-background-secondary-accent: #1c1a14 !important;
+  --color-background-compact-menu: rgba(18, 18, 22, 0.96) !important;
+  --color-background-compact-menu-hover: rgba(212, 175, 55, 0.16) !important;
+  --color-background-own: #2a2210 !important;
+  --color-background-own-selected: #3b2f14 !important;
+  --color-background-selected: rgba(212, 175, 55, 0.14) !important;
+  --color-chat-hover: rgba(212, 175, 55, 0.08) !important;
   --color-chat-active: rgba(212, 175, 55, 0.22) !important;
+  --color-chat-active-greyed: rgba(212, 175, 55, 0.14) !important;
+  --color-text: #f5f5f7 !important;
+  --color-text-secondary: #a8a498 !important;
+  --color-text-meta: #c4b583 !important;
+  --color-text-green: #d4af37 !important;
+  --color-icon-secondary: #b8a772 !important;
   --color-borders: rgba(212, 175, 55, 0.18) !important;
+  --color-borders-input: rgba(212, 175, 55, 0.32) !important;
+  --color-dividers: rgba(212, 175, 55, 0.14) !important;
+  --color-links: #e5c158 !important;
+  --color-green: #d4af37 !important;
+  --color-reply-own-hover: rgba(212, 175, 55, 0.22) !important;
+  --color-composer-button: #d4af37 !important;
+  --color-message-meta-own: #d4af37 !important;
+  --color-message-reaction: rgba(212, 175, 55, 0.15) !important;
+  --color-message-reaction-chosen: #d4af37 !important;
+  --pattern-color: rgba(212, 175, 55, 0.06) !important;
 }
 
-#zema-bar {
+body, #root, #Main, .LeftColumn, .MiddleColumn, .RightColumn,
+.MiddleHeader, .middle-column-footer, #message-compose, .message-input-wrapper {
+  background-color: #0e0e11 !important;
+  color: #f5f5f7 !important;
+}
+
+/* Replace green chat wallpaper with sleek obsidian-gold dark background */
+.MiddleColumn::before,
+.MiddleColumn .bg-image,
+.messages-layout,
+.MessageList {
+  background: linear-gradient(160deg, #0b0b0e 0%, #15120a 50%, #0b0b0e 100%) !important;
+  background-image: none !important;
+}
+
+.MiddleHeader, .middle-column-footer .composer-wrapper, #message-compose {
+  background: rgba(18, 18, 22, 0.96) !important;
+  border-color: rgba(212, 175, 55, 0.28) !important;
+}
+
+/* Make Telegram blue primary buttons, mic/send button, and badges Gold */
+.Button.default.primary,
+.Button.round.primary,
+.Chat .Badge,
+.unread-count,
+.Badge.unread,
+button.main-button,
+.middle-column-footer .Button.record,
+.middle-column-footer .Button.send {
+  background: linear-gradient(135deg, #ecc964, #d4af37) !important;
+  color: #111114 !important;
+  border-color: #f3d778 !important;
+}
+
+/* Compact Floating Zema Hub Button (sits cleanly ABOVE message input, never blocks typing) */
+#zema-fab {
   position: fixed;
-  bottom: 16px;
-  left: 16px;
+  right: 14px;
+  bottom: 88px;
   z-index: 99999;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1.5px solid #e5c158;
+  background: radial-gradient(circle at 30% 30%, #242015, #0e0e11);
+  color: #e5c158;
+  font-weight: 900;
+  font-size: 20px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   display: flex;
-  gap: 8px;
   align-items: center;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-}
-.zema-pill {
-  border: 1px solid rgba(212, 175, 55, 0.75);
-  border-radius: 999px;
-  padding: 7px 14px;
-  font-size: 13px;
-  font-weight: 700;
+  justify-content: center;
   cursor: pointer;
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
-  transition: transform 0.15s ease, opacity 0.15s ease;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55), 0 0 12px rgba(212, 175, 55, 0.25);
+  transition: transform 0.15s ease;
 }
-.zema-pill:active { transform: scale(0.95); }
-.zema-pill-dark {
-  background: rgba(18, 18, 20, 0.9);
-  color: #d4af37;
-}
-.zema-pill-gold {
-  background: linear-gradient(135deg, #e5c158, #d4af37);
-  color: #121212;
-  border-color: #f3d778;
-}
+#zema-fab:active { transform: scale(0.92); }
 
 #zema-overlay {
   position: fixed;
   inset: 0;
   z-index: 100000;
-  background: rgba(0, 0, 0, 0.55);
-  backdrop-filter: blur(6px);
+  background: rgba(0, 0, 0, 0.62);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   display: none;
   align-items: center;
   justify-content: center;
@@ -63,15 +107,15 @@ html.theme-dark, .theme-dark {
 #zema-overlay.open { display: flex; }
 .zema-modal {
   width: 100%;
-  max-width: 420px;
-  max-height: 85vh;
+  max-width: 390px;
+  max-height: 84vh;
   overflow-y: auto;
-  border-radius: 22px;
-  background: rgba(20, 20, 22, 0.96);
+  border-radius: 24px;
+  background: rgba(18, 18, 21, 0.97);
   border: 1px solid rgba(212, 175, 55, 0.45);
   color: #fff;
   padding: 18px;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
 .zema-modal-header {
@@ -80,11 +124,7 @@ html.theme-dark, .theme-dark {
   justify-content: space-between;
   margin-bottom: 14px;
 }
-.zema-modal-title {
-  font-size: 16px;
-  font-weight: 700;
-  color: #d4af37;
-}
+.zema-modal-title { font-size: 16px; font-weight: 700; color: #d4af37; }
 .zema-close {
   background: rgba(255, 255, 255, 0.1);
   border: none;
@@ -93,43 +133,48 @@ html.theme-dark, .theme-dark {
   height: 30px;
   border-radius: 50%;
   cursor: pointer;
-  font-size: 16px;
+  font-size: 15px;
 }
-.zema-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 10px;
-}
-.zema-link-btn {
+.zema-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.zema-card-btn, .zema-link-btn {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
-  padding: 12px;
-  border-radius: 14px;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(212, 175, 55, 0.25);
-  color: #fff;
+  gap: 8px;
+  padding: 13px 10px;
+  border-radius: 15px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(212, 175, 55, 0.28);
+  color: #f5f5f7;
   text-decoration: none;
   font-weight: 600;
-  font-size: 14px;
+  font-size: 13.5px;
+  cursor: pointer;
 }
-.zema-link-btn:hover { background: rgba(212, 175, 55, 0.16); }
+.zema-card-btn-gold {
+  background: linear-gradient(135deg, #e5c158, #d4af37);
+  color: #111114;
+  border-color: #f3d778;
+}
+.zema-pill {
+  border: 1px solid rgba(212, 175, 55, 0.7);
+  border-radius: 999px;
+  padding: 9px 14px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.zema-pill-dark { background: #18181c; color: #d4af37; }
+.zema-pill-gold { background: linear-gradient(135deg, #e5c158, #d4af37); color: #111; border-color: #f3d778; }
 .zema-input {
   width: 100%;
   box-sizing: border-box;
   background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(212, 175, 55, 0.3);
+  border: 1px solid rgba(212, 175, 55, 0.35);
   border-radius: 12px;
   color: #fff;
   padding: 10px 12px;
   margin-bottom: 8px;
   font-size: 14px;
 }
-.zema-iframe {
-  width: 100%;
-  height: 68vh;
-  border: none;
-  border-radius: 14px;
-  background: #111;
-}
+.zema-iframe { width: 100%; height: 66vh; border: none; border-radius: 14px; background: #111; }
