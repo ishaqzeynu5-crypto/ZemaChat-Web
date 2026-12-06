@@ -186,6 +186,18 @@ const LeftSideMenuItems = ({
             onSwitchAccount={onSwitchAccount}
           />
           <MenuSeparator />
+                <MenuItem
+                  icon="channel"
+                  href="https://t.me/zemachat1"
+                >
+                  Zema Chat Channel
+                </MenuItem>
+                <MenuItem
+                  icon="help"
+                  href="https://t.me/waasescrow"
+                >
+                  Zema Chat Support
+                </MenuItem>
         </>
       )}
       <MenuItem
